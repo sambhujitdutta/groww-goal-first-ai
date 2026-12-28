@@ -41,6 +41,7 @@ import {
   evaluateMarketSignalChecks,
 } from '../engine/consensusEngine';
 import { CapitalFlowPipeline } from './CapitalFlowPipeline';
+import { StockComparatorExplainer } from './StockComparatorExplainer';
 
 interface Layer3MarketLabProps {
   profile: GoalProfile;
@@ -591,6 +592,14 @@ export const Layer3MarketLab: React.FC<Layer3MarketLabProps> = ({
           </table>
         </div>
       </div>
+
+      {/* 3.5. WHITE-BOX "WHY & HOW CHOSEN" + 2-TO-3 STOCK/FUND SEBI-SAFE COMPARATOR */}
+      <StockComparatorExplainer
+        activeChartSymbol={symbol}
+        profile={profile}
+        language={language}
+        onSelectChartSymbol={(sym) => setSymbol(sym)}
+      />
 
       {/* 4. SEBI-SAFE "5 MARKET SIGNAL CHECKS" PANEL */}
       <div className="rounded-3xl border border-slate-200/90 bg-white p-5 sm:p-6 shadow-xs space-y-4">
